@@ -9,16 +9,33 @@ const SPOTIFY_ID = /^[A-Za-z0-9]{22}$/;
 const SHORT_CODE = /^[A-Za-z0-9]+$/;
 const HAS_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 const LOCALE_SEGMENT = /^intl-[a-z]{2}(?:-[a-z]{2,4})?$/i;
-const WEB_HOSTS = new Set(["open.spotify.com", "play.spotify.com"]);
-const SHORT_HOSTS = new Set<string>(["spotify.link", "spotify.app.link"]);
-const WRONG_TYPES = new Set<string>(["album", "track", "artist", "episode", "show"]);
+const WEB_HOSTS: Record<string, true> = { "open.spotify.com": true, "play.spotify.com": true };
+const SHORT_HOSTS: Record<TShortLinkHost, true> = {
+  "spotify.link": true,
+  "spotify.app.link": true,
+};
+const WRONG_TYPES: Record<TWrongLinkType, true> = {
+  album: true,
+  track: true,
+  artist: true,
+  episode: true,
+  show: true,
+};
+
+function isShortHost(host: string): host is TShortLinkHost {
+  return Object.hasOwn(SHORT_HOSTS, host);
+}
+
+function isWrongType(type: string): type is TWrongLinkType {
+  return Object.hasOwn(WRONG_TYPES, type);
+}
 
 function fromTypeAndId(type: string | undefined, id: string | undefined): TPlaylistLink {
   if (type === "playlist") {
     return id && SPOTIFY_ID.test(id) ? { kind: "playlist", id } : { kind: "invalid" };
   }
-  if (type && WRONG_TYPES.has(type)) {
-    return { kind: "wrongType", type: type as TWrongLinkType };
+  if (type && isWrongType(type)) {
+    return { kind: "wrongType", type };
   }
   return { kind: "invalid" };
 }
@@ -38,10 +55,10 @@ function fromWebUrl(url: URL): TPlaylistLink {
   return segments.length === 2 ? fromTypeAndId(segments[0], segments[1]) : { kind: "invalid" };
 }
 
-function fromShortUrl(url: URL): TPlaylistLink {
+function fromShortUrl(host: TShortLinkHost, url: URL): TPlaylistLink {
   const [code, ...rest] = url.pathname.split("/").filter(Boolean);
   return code && rest.length === 0 && SHORT_CODE.test(code)
-    ? { kind: "short", host: url.hostname as TShortLinkHost, code }
+    ? { kind: "short", host, code }
     : { kind: "invalid" };
 }
 
@@ -61,8 +78,8 @@ export function parsePlaylistLink(input: string): TPlaylistLink {
   if (url.protocol === "spotify:") return fromUri(url);
   if (url.protocol !== "https:" && url.protocol !== "http:") return { kind: "invalid" };
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
-  if (WEB_HOSTS.has(host)) return fromWebUrl(url);
-  if (SHORT_HOSTS.has(host)) return fromShortUrl(new URL(url.pathname, `https://${host}`));
+  if (Object.hasOwn(WEB_HOSTS, host)) return fromWebUrl(url);
+  if (isShortHost(host)) return fromShortUrl(host, url);
   return { kind: "invalid" };
 }
 
