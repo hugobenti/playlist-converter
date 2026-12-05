@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+
+# next.js (.next-verify: isolated builds)
+/.next/
+/.next-*/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+pnpm-debug.log*
+
+# env files (.env.example stays tracked)
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local agent scratch (brainstorm mockups, execution ledgers)
+/.superpowers/
