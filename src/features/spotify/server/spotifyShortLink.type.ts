@@ -5,5 +5,8 @@ export interface IShortLink {
   code: string;
 }
 
-/** Where a short link leads, or that Spotify couldn't be reached to find out. */
-export type TShortLinkResult = TPlaylistLink | { kind: "unreachable" };
+/** What following a short link found; "unreadable" means the short link page changed shape. */
+export type TFollowResult = TPlaylistLink | { kind: "unreadable" };
+
+/** Where a short link leads, or why it couldn't be found out. */
+export type TShortLinkResult = TFollowResult | { kind: "unreachable" };

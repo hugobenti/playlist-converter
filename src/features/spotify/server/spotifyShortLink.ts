@@ -3,9 +3,8 @@ import "server-only";
 import { cacheLife } from "next/cache";
 
 import { parsePlaylistLink } from "@/features/spotify/logic/playlistLink";
-import type { TPlaylistLink } from "@/features/spotify/logic/playlistLink.type";
 
-import type { IShortLink, TShortLinkResult } from "./spotifyShortLink.type";
+import type { IShortLink, TFollowResult, TShortLinkResult } from "./spotifyShortLink.type";
 
 /**
  * Resolves the short links the Spotify apps share (spotify.link/<code>). Verified 2026-12-05:
@@ -23,11 +22,7 @@ const MAX_HOPS = 3;
 const TIMEOUT_MS = 10_000;
 const BROWSER_LINK = /class="secondary-action" href="(https:\/\/open\.spotify\.com\/[^"]+)"/;
 
-/** Cached per code. Network failures throw instead of returning, so they are never cached. */
-async function loadShortLink(host: string, code: string): Promise<TPlaylistLink> {
-  "use cache";
-  cacheLife("hours");
-
+async function followShortLink(host: string, code: string): Promise<TFollowResult> {
   let url = new URL(`https://${host}/${code}`);
   for (let hop = 0; hop <= MAX_HOPS; hop++) {
     if (url.hostname === "open.spotify.com") break;
@@ -47,13 +42,32 @@ async function loadShortLink(host: string, code: string): Promise<TPlaylistLink>
       throw new Error(`Spotify short link answered HTTP ${response.status}`);
     }
     const href = BROWSER_LINK.exec(await response.text())?.[1];
-    if (!href) return { kind: "invalid" };
+    if (!href) {
+      // Dead codes redirect to open.spotify.com/ instead, so a 200 without the link means the page changed.
+      console.error("[spotifyShortLink] short link page has no open.spotify.com link", {
+        host,
+        code,
+      });
+      return { kind: "unreadable" };
+    }
     url = new URL(href.replaceAll("&amp;", "&"));
   }
 
   if (url.hostname !== "open.spotify.com") return { kind: "invalid" };
   const link = parsePlaylistLink(url.href);
   return link.kind === "short" ? { kind: "invalid" } : link;
+}
+
+/**
+ * Cached per code: a resolved link for hours, an unreadable page for minutes so a fix shows up
+ * quickly. Network failures throw instead of returning, so they are never cached.
+ */
+async function loadShortLink(host: string, code: string): Promise<TFollowResult> {
+  "use cache";
+  const result = await followShortLink(host, code);
+  if (result.kind === "unreadable") cacheLife("minutes");
+  else cacheLife("hours");
+  return result;
 }
 
 /** Where a Spotify short link leads; never throws. */

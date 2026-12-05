@@ -10,10 +10,22 @@ export async function ShortLinkReader({ link }: IShortLinkReaderProps) {
 
   if (target.kind === "playlist") return <PlaylistReader id={target.id} />;
   if (target.kind === "wrongType") {
-    return <p className={playlistReader.error}>{playlist.linkErrors[target.type]}</p>;
+    return (
+      <p role="status" className={playlistReader.error}>
+        {playlist.linkErrors[target.type]}
+      </p>
+    );
   }
-  if (target.kind === "unreachable") {
-    return <p className={playlistReader.error}>{playlist.readErrors.unreachable}</p>;
+  if (target.kind === "unreachable" || target.kind === "unreadable") {
+    return (
+      <p role="status" className={playlistReader.error}>
+        {playlist.readErrors[target.kind]}
+      </p>
+    );
   }
-  return <p className={playlistReader.error}>{playlist.readErrors.shortLinkDead}</p>;
+  return (
+    <p role="status" className={playlistReader.error}>
+      {playlist.readErrors.shortLinkDead}
+    </p>
+  );
 }
