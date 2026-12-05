@@ -10,8 +10,8 @@ import type { ISpotifyTrack, TEmbedResult } from "./spotifyEmbed.type";
  * HTML. This is the only module that knows that page's shape: when Spotify changes it, fix it here.
  */
 
-/** The embed page lists at most this many songs. */
-export const EMBED_TRACK_LIMIT = 100;
+/** The embed page lists at most this many entries. */
+const EMBED_TRACK_LIMIT = 100;
 
 const NEXT_DATA = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/;
 const TIMEOUT_MS = 10_000;
@@ -81,6 +81,7 @@ async function loadEmbed(id: string): Promise<Exclude<TEmbedResult, { kind: "unr
       owner: entity.subtitle,
       coverUrl: entity.coverArt?.sources[0]?.url ?? null,
       tracks,
+      truncated: entity.trackList.length >= EMBED_TRACK_LIMIT,
     },
   };
 }

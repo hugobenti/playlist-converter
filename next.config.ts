@@ -37,10 +37,9 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // Playlist covers from Spotify's CDNs.
+    // Playlist covers from Spotify's CDNs (i., mosaic., charts-images.scdn.co, image-cdn-*.spotifycdn.com…).
     remotePatterns: [
-      { protocol: "https", hostname: "i.scdn.co" },
-      { protocol: "https", hostname: "mosaic.scdn.co" },
+      { protocol: "https", hostname: "**.scdn.co" },
       { protocol: "https", hostname: "**.spotifycdn.com" },
     ],
   },

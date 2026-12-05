@@ -1,5 +1,4 @@
 import { playlist as copy } from "@/content/playlist";
-import { EMBED_TRACK_LIMIT } from "@/features/spotify/server/spotifyEmbed";
 import type { ISpotifyPlaylist } from "@/features/spotify/server/spotifyEmbed.type";
 
 import type { IPlaylistView } from "./playlistView.type";
@@ -12,6 +11,6 @@ export function toPlaylistView(playlist: ISpotifyPlaylist): IPlaylistView {
     coverUrl: playlist.coverUrl,
     coverAlt: copy.result.coverAlt(playlist.name),
     rows: toTrackRows(playlist.tracks),
-    truncated: playlist.tracks.length >= EMBED_TRACK_LIMIT,
+    truncated: playlist.truncated,
   };
 }

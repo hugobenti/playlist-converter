@@ -12,6 +12,8 @@ export interface ISpotifyPlaylist {
   owner: string;
   coverUrl: string | null;
   tracks: ISpotifyTrack[];
+  /** The embed hit its 100-entry limit (counted before episodes are dropped), so the playlist may be longer. */
+  truncated: boolean;
 }
 
 export type TEmbedResult =

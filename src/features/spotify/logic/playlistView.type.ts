@@ -8,6 +8,6 @@ export interface IPlaylistView {
   coverUrl: string | null;
   coverAlt: string;
   rows: ITrackRow[];
-  /** True when the embed hit its song limit, so the playlist may be longer. */
+  /** The embed hit its limit, so the playlist may be longer. */
   truncated: boolean;
 }

@@ -9,10 +9,18 @@ import type { IPlaylistReaderProps } from "./PlaylistReader.type";
 export async function PlaylistReader({ id }: IPlaylistReaderProps) {
   const result = await readSpotifyPlaylist(id);
   if (result.kind !== "ok") {
-    return <p className={playlistReader.error}>{playlist.readErrors[result.kind]}</p>;
+    return (
+      <p role="status" className={playlistReader.error}>
+        {playlist.readErrors[result.kind]}
+      </p>
+    );
   }
   if (result.playlist.tracks.length === 0) {
-    return <p className={playlistReader.error}>{playlist.readErrors.empty}</p>;
+    return (
+      <p role="status" className={playlistReader.error}>
+        {playlist.readErrors.empty}
+      </p>
+    );
   }
   const view = toPlaylistView(result.playlist);
   return <PlaylistResult view={view} />;
