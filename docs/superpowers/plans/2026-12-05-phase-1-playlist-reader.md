@@ -19,7 +19,10 @@
 - **No authentication anywhere** (Hugo's call). This replaces the earlier Spotify-login plan.
 - **Spotify source: the embed page.** Hugo accepted the trade-offs: it is against Spotify's User Guidelines (item 5), and `robots.txt` has `Disallow: /embed/`. It may break when Spotify changes the page, it covers public playlists only, and the embed returns at most 100 songs.
 - **All embed parsing lives in one module** (`src/features/spotify/server/spotifyEmbed.ts` plus its schema). A Spotify page change is a one-file fix. A schema mismatch is reported as "Spotify changed its page", never as a crash.
-- **YouTube side (phase 2):** the temporary `youtube.com/watch_videos?video_ids=…` link, at most 50 songs per link, which the user saves with one click. Still open for phase 2: how songs are found on YouTube (the official search allows ~100 calls a day per app, shared by all users).
+- **YouTube side (phase 2):** the temporary `youtube.com/watch_videos?video_ids=…` link, at most 50 songs per link, with no authentication (Hugo's call).
+  - Hugo checked it: the temporary playlist plays, but it can't be saved as a whole. Songs must be added to a playlist one by one. That is accepted for now.
+  - Later improvement: the server creates a real playlist on Hugo's own channel, which the user saves in one click.
+  - Still open for phase 2: how songs are found on YouTube. The official search API key allows ~100 calls a day per app, shared by all users.
 - **UI (my call):**
   - The two connection cards from the earlier plan are gone, since nothing connects any more.
   - The page has the h1 and lead, a link field with a "Read playlist" button, then the result: cover, name, owner, song count and a song table.
@@ -241,4 +244,4 @@
 - Clean titles before searching (" - 2009 Remaster", "(feat. …)").
 - Chunk video IDs into groups of 50, producing `https://www.youtube.com/watch_videos?video_ids=…` links.
 - The "Convert to YouTube" button becomes the result list of "Open in YouTube" links.
-- **Pending check (Hugo):** a saved temporary playlist (`TLGG…`) stays in the YouTube and YouTube Music library. Test link: https://www.youtube.com/watch_videos?video_ids=dQw4w9WgXcQ,9bZkp7q19f0,kJQP7kiw5Fk
+- **Checked (Hugo, 2026-12-05):** the temporary playlist (`TLGG…`) can't be saved as a whole; songs can only be added one by one. Accepted for now. Later improvement: a real playlist created on Hugo's channel.
