@@ -1,0 +1,19 @@
+import { playlist } from "@/content/playlist";
+import { toPlaylistView } from "@/features/spotify/logic/playlistView";
+import { readSpotifyPlaylist } from "@/features/spotify/server/spotifyEmbed";
+
+import { PlaylistResult } from "./PlaylistResult";
+import { playlistReader } from "./PlaylistReader.style";
+import type { IPlaylistReaderProps } from "./PlaylistReader.type";
+
+export async function PlaylistReader({ id }: IPlaylistReaderProps) {
+  const result = await readSpotifyPlaylist(id);
+  if (result.kind !== "ok") {
+    return <p className={playlistReader.error}>{playlist.readErrors[result.kind]}</p>;
+  }
+  if (result.playlist.tracks.length === 0) {
+    return <p className={playlistReader.error}>{playlist.readErrors.empty}</p>;
+  }
+  const view = toPlaylistView(result.playlist);
+  return <PlaylistResult view={view} />;
+}

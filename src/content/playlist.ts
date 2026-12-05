@@ -14,8 +14,24 @@ export const playlist: IPlaylistContent = {
     show: "That's a Spotify podcast link. Paste a playlist link.",
     invalid: "That doesn't look like a Spotify playlist link.",
   },
+  readErrors: {
+    notFound: "Playlist not found or private. Only public playlists can be read.",
+    unreadable: "Spotify changed its page and we can't read it right now. Try again later.",
+    unreachable: "Couldn't reach Spotify. Try again in a moment.",
+    empty: "This playlist has no songs.",
+  },
+  result: {
+    loading: "Reading the playlist from Spotify…",
+    meta: (owner, count) => `by ${owner} · ${count === 1 ? "1 song" : `${count} songs`}`,
+    coverAlt: (name) => `Cover of ${name}`,
+    truncated:
+      "Spotify only shares the first 100 songs of a playlist, so only these will be converted.",
+    convert: "Convert to YouTube",
+    convertHint: "Coming in phase 2.",
+    tableCaption: "Songs in this playlist",
+    columns: { position: "#", title: "Title", artists: "Artists", duration: "Duration" },
+  },
   placeholder: {
-    playlistFound: "Playlist found:",
     shortLinkFound:
       "Short links from the Spotify app are coming soon. Paste the full playlist link instead.",
   },

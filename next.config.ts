@@ -36,6 +36,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    // Playlist covers from Spotify's CDNs.
+    remotePatterns: [
+      { protocol: "https", hostname: "i.scdn.co" },
+      { protocol: "https", hostname: "mosaic.scdn.co" },
+      { protocol: "https", hostname: "**.spotifycdn.com" },
+    ],
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
