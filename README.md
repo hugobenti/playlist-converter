@@ -28,8 +28,12 @@ production build).
 
 ## Deploying
 
-Set every variable from `.env.example` on the hosting provider; the build fails without them.
-`NEXT_PUBLIC_SITE_URL` is the production origin with no trailing slash.
+Production runs on Vercel at https://playlist-converter-hugo.vercel.app (project `playlist-converter`
+in `hugo-bentivegnas-projects`, connected to this repo). Every push to `main` deploys production;
+every pull request gets a preview deployment.
+
+Set every variable from `.env.example` on Vercel (Production, Preview and Development); the build
+fails without them. `NEXT_PUBLIC_SITE_URL` is the production origin with no trailing slash.
 
 ## Contributing
 
