@@ -47,9 +47,20 @@ export interface IPlaylistContent {
     meta: (owner: string, songCount: number) => string;
     coverAlt: (name: string) => string;
     truncated: string;
-    convert: string;
-    convertHint: string;
     tableCaption: string;
     columns: { position: string; title: string; artists: string; duration: string };
+  };
+  /** Convert mode: finding each song on YouTube Music. */
+  convert: {
+    button: string;
+    matching: string;
+    notFound: string;
+    blocked: string;
+    unreadable: string;
+    unreachable: string;
+    /** The visible match line: "▶ {title} — {artist}". */
+    matchText: (title: string, artist: string) => string;
+    /** The match link's accessible name. */
+    matchLabel: (title: string, artist: string) => string;
   };
 }

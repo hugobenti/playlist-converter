@@ -12,7 +12,9 @@ import { playlistLookup } from "./PlaylistLookup.style";
 import type { IPlaylistLookupProps } from "./PlaylistLookup.type";
 
 export async function PlaylistLookup({ searchParams }: IPlaylistLookupProps) {
-  const raw = firstParam((await searchParams).playlist) ?? "";
+  const params = await searchParams;
+  const raw = firstParam(params.playlist) ?? "";
+  const converting = firstParam(params.convert) === "1";
   const link = parsePlaylistLink(raw);
   const errorKey = linkMessage(link);
 
@@ -24,12 +26,12 @@ export async function PlaylistLookup({ searchParams }: IPlaylistLookupProps) {
       />
       {link.kind === "playlist" && (
         <Suspense key={link.id} fallback={<PlaylistResultSkeleton />}>
-          <PlaylistReader id={link.id} />
+          <PlaylistReader id={link.id} rawLink={raw} converting={converting} />
         </Suspense>
       )}
       {link.kind === "short" && (
         <Suspense key={link.code} fallback={<PlaylistResultSkeleton />}>
-          <ShortLinkReader link={link} />
+          <ShortLinkReader link={link} rawLink={raw} converting={converting} />
         </Suspense>
       )}
     </div>

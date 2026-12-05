@@ -19,5 +19,6 @@ export function toTrackRows(tracks: ISpotifyTrack[]): ITrackRow[] {
     title: track.title,
     artists: track.artists,
     duration: formatDuration(track.durationMs),
+    source: track,
   }));
 }

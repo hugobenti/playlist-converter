@@ -2,4 +2,6 @@ import type { IShortLink } from "@/features/playlist/server/spotifyShortLink.typ
 
 export interface IShortLinkReaderProps {
   link: IShortLink;
+  rawLink: string;
+  converting: boolean;
 }
