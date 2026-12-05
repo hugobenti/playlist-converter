@@ -90,15 +90,18 @@ function toCandidates(data: unknown): IYouTubeCandidate[] | null {
 }
 
 async function search(query: string): Promise<TSearchResult> {
+  // The body is read inside the slot and under the same timeout, so a stalled or dropped download
+  // throws (never cached) and counts toward the concurrency limit.
   const send = () =>
-    withSlot(() =>
-      fetch(SEARCH_URL, {
+    withSlot(async () => {
+      const response = await fetch(SEARCH_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ context: { client: CLIENT }, query, params: SONGS_FILTER }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
-      }),
-    );
+      });
+      return { status: response.status, ok: response.ok, body: await response.text() };
+    });
 
   let response = await send();
   if (REFUSED_STATUS[response.status]) {
@@ -117,7 +120,7 @@ async function search(query: string): Promise<TSearchResult> {
 
   let data: unknown;
   try {
-    data = await response.json();
+    data = JSON.parse(response.body);
   } catch {
     console.error("[youtubeMusicSearch] search answered with something other than JSON");
     return { kind: "blocked" };
