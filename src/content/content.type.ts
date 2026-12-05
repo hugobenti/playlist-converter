@@ -62,5 +62,13 @@ export interface IPlaylistContent {
     matchText: (title: string, artist: string) => string;
     /** The match link's accessible name. */
     matchLabel: (title: string, artist: string) => string;
+    /** While every song is being matched. */
+    finding: string;
+    summary: (found: number, total: number) => string;
+    noneFound: string;
+    /** A link's visible text and accessible name. */
+    openRange: (from: number, to: number) => string;
+    openRangeLabel: (from: number, to: number) => string;
+    note: string;
   };
 }

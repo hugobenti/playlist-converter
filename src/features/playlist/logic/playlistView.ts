@@ -11,6 +11,7 @@ export function toPlaylistView(playlist: ISpotifyPlaylist): IPlaylistView {
     coverUrl: playlist.coverUrl,
     coverAlt: copy.result.coverAlt(playlist.name),
     rows: toTrackRows(playlist.tracks),
+    tracks: playlist.tracks,
     truncated: playlist.truncated,
   };
 }

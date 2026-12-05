@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { playlist } from "@/content/playlist";
 
 import { ConvertButton } from "./ConvertButton";
+import { ConvertSummary } from "./ConvertSummary";
+import { ConvertSummarySkeleton } from "./ConvertSummarySkeleton";
 import { playlistResult } from "./PlaylistResult.style";
 import type { IPlaylistResultProps } from "./PlaylistResult.type";
 import { TrackMatch } from "./TrackMatch";
@@ -34,7 +36,17 @@ export function PlaylistResult({ view, rawLink, converting }: IPlaylistResultPro
 
       {view.truncated && <p className={playlistResult.notice}>{playlist.result.truncated}</p>}
 
-      {!converting && <ConvertButton rawLink={rawLink} />}
+      {converting ? (
+        // One live region from first paint: the skeleton's text and then the result are swapped inside it,
+        // so screen readers announce the result when it streams in.
+        <div role="status">
+          <Suspense fallback={<ConvertSummarySkeleton />}>
+            <ConvertSummary tracks={view.tracks} />
+          </Suspense>
+        </div>
+      ) : (
+        <ConvertButton rawLink={rawLink} />
+      )}
 
       <div className={playlistResult.tableFrame}>
         <table className={playlistResult.table}>
