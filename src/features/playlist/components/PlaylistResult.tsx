@@ -1,12 +1,15 @@
 import Image from "next/image";
+import { Suspense } from "react";
 
 import { playlist } from "@/content/playlist";
-import { Button } from "@/features/shared/components/Button";
 
+import { ConvertButton } from "./ConvertButton";
 import { playlistResult } from "./PlaylistResult.style";
 import type { IPlaylistResultProps } from "./PlaylistResult.type";
+import { TrackMatch } from "./TrackMatch";
+import { trackMatch } from "./TrackMatch.style";
 
-export function PlaylistResult({ view }: IPlaylistResultProps) {
+export function PlaylistResult({ view, rawLink, converting }: IPlaylistResultProps) {
   return (
     <section aria-labelledby="playlist-name" className={playlistResult.base}>
       <header className={playlistResult.header}>
@@ -31,14 +34,7 @@ export function PlaylistResult({ view }: IPlaylistResultProps) {
 
       {view.truncated && <p className={playlistResult.notice}>{playlist.result.truncated}</p>}
 
-      <div className={playlistResult.convert}>
-        <Button type="button" disabled aria-describedby="convert-hint">
-          {playlist.result.convert}
-        </Button>
-        <p id="convert-hint" className={playlistResult.hint}>
-          {playlist.result.convertHint}
-        </p>
-      </div>
+      {!converting && <ConvertButton rawLink={rawLink} />}
 
       <div className={playlistResult.tableFrame}>
         <table className={playlistResult.table}>
@@ -66,6 +62,19 @@ export function PlaylistResult({ view }: IPlaylistResultProps) {
                 <td className={playlistResult.cell}>
                   {row.title}
                   <span className={playlistResult.artistsInline}>{row.artists}</span>
+                  {converting && (
+                    <Suspense
+                      fallback={
+                        <span className={trackMatch.message}>{playlist.convert.matching}</span>
+                      }
+                    >
+                      <TrackMatch
+                        title={row.source.title}
+                        artists={row.source.artists}
+                        durationMs={row.source.durationMs}
+                      />
+                    </Suspense>
+                  )}
                 </td>
                 <td className={playlistResult.artistsCell}>{row.artists}</td>
                 <td className={playlistResult.durationCell}>{row.duration}</td>

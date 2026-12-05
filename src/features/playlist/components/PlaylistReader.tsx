@@ -6,7 +6,7 @@ import { PlaylistResult } from "./PlaylistResult";
 import { playlistReader } from "./PlaylistReader.style";
 import type { IPlaylistReaderProps } from "./PlaylistReader.type";
 
-export async function PlaylistReader({ id }: IPlaylistReaderProps) {
+export async function PlaylistReader({ id, rawLink, converting }: IPlaylistReaderProps) {
   const result = await readSpotifyPlaylist(id);
   if (result.kind !== "ok") {
     return (
@@ -23,5 +23,5 @@ export async function PlaylistReader({ id }: IPlaylistReaderProps) {
     );
   }
   const view = toPlaylistView(result.playlist);
-  return <PlaylistResult view={view} />;
+  return <PlaylistResult view={view} rawLink={rawLink} converting={converting} />;
 }

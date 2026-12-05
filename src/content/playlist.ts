@@ -27,9 +27,17 @@ export const playlist: IPlaylistContent = {
     coverAlt: (name) => `Cover of ${name}`,
     truncated:
       "Spotify only shares the first 100 songs of a playlist, so only these will be converted.",
-    convert: "Convert to YouTube",
-    convertHint: "Coming in phase 2.",
     tableCaption: "Songs in this playlist",
     columns: { position: "#", title: "Title", artists: "Artists", duration: "Duration" },
+  },
+  convert: {
+    button: "Convert to YouTube",
+    matching: "Searching YouTube Music…",
+    notFound: "Not found on YouTube Music",
+    blocked: "YouTube Music refused the search",
+    unreadable: "YouTube Music changed its page",
+    unreachable: "Couldn't reach YouTube Music",
+    matchText: (title, artist) => `▶ ${title} — ${artist}`,
+    matchLabel: (title, artist) => `Open ${title} by ${artist} on YouTube Music (new tab)`,
   },
 };

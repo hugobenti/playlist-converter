@@ -18,6 +18,4 @@ export const playlistResult = {
   artistsInline: "block text-muted sm:hidden",
   durationCell: "px-2 py-2 text-right text-muted tabular-nums sm:px-3",
   row: "border-b border-line last:border-b-0",
-  convert: "flex flex-col items-start gap-2",
-  hint: "text-sm text-muted",
 };
