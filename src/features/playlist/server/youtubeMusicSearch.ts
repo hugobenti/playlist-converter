@@ -3,7 +3,6 @@ import "server-only";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { cacheLife } from "next/cache";
-import { cache } from "react";
 
 import {
   cleanTitle,
@@ -33,7 +32,8 @@ const REFUSED_STATUS: Record<number, true> = { 403: true, 429: true };
 const REFUSED_RETRY_DELAY_MS = 1_500;
 
 // At most MAX_CONCURRENT searches in flight per server instance, so a 100-song playlist doesn't
-// fire 100 requests at once.
+// fire 100 requests at once. The queue lives outside the "use cache" function on purpose: a cached
+// function must not wait on promises held at module level (Next.js reports it as a stalled cache).
 let active = 0;
 const waiting: Array<() => void> = [];
 
@@ -90,22 +90,20 @@ function toCandidates(data: unknown): IYouTubeCandidate[] | null {
 }
 
 async function search(query: string): Promise<TSearchResult> {
-  // The body is read inside the slot and under the same timeout, so a stalled or dropped download
-  // throws (never cached) and counts toward the concurrency limit.
-  const send = () =>
-    withSlot(async () => {
-      const response = await fetch(SEARCH_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ context: { client: CLIENT }, query, params: SONGS_FILTER }),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
-      return { status: response.status, ok: response.ok, body: await response.text() };
+  // The body is read under the same timeout, so a stalled or dropped download throws (never cached).
+  const send = async () => {
+    const response = await fetch(SEARCH_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ context: { client: CLIENT }, query, params: SONGS_FILTER }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    return { status: response.status, ok: response.ok, body: await response.text() };
+  };
 
   let response = await send();
   if (REFUSED_STATUS[response.status]) {
-    // Wait outside the concurrency slot, then try once more.
+    // A short pause, then one more try.
     await sleep(REFUSED_RETRY_DELAY_MS);
     response = await send();
   }
@@ -144,9 +142,6 @@ async function searchCached(query: string): Promise<TSearchResult> {
   return result;
 }
 
-/** Same-query searches in one request share one promise, before the cache has an entry. */
-const searchQuery = cache(searchCached);
-
 /** The YouTube Music song that best matches a Spotify track; never throws. */
 export async function findOnYouTubeMusic(
   title: string,
@@ -155,7 +150,8 @@ export async function findOnYouTubeMusic(
 ): Promise<TYouTubeMatch> {
   const artist = firstArtist(artists);
   try {
-    const result = await searchQuery(`${cleanTitle(title)} ${artist}`);
+    // "use cache" already dedupes identical queries, within a render and across requests.
+    const result = await withSlot(() => searchCached(`${cleanTitle(title)} ${artist}`));
     if (result.kind !== "candidates") return result;
     const candidate = pickBestMatch(result.candidates, artist, durationMs);
     return candidate ? { kind: "found", candidate } : { kind: "notFound" };
