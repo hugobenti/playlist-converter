@@ -34,5 +34,17 @@ export interface IPlaylistContent {
     show: string;
     invalid: string;
   };
-  placeholder: { playlistFound: string; shortLinkFound: string };
+  /** One message per way reading a playlist can fail. */
+  readErrors: { notFound: string; unreadable: string; unreachable: string; empty: string };
+  result: {
+    loading: string;
+    meta: (owner: string, songCount: number) => string;
+    coverAlt: (name: string) => string;
+    truncated: string;
+    convert: string;
+    convertHint: string;
+    tableCaption: string;
+    columns: { position: string; title: string; artists: string; duration: string };
+  };
+  placeholder: { shortLinkFound: string };
 }

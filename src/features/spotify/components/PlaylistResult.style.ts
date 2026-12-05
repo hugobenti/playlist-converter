@@ -1,0 +1,23 @@
+export const playlistResult = {
+  base: "flex flex-col gap-6",
+  header: "flex items-center gap-4",
+  cover: "size-16 shrink-0 rounded-md bg-line object-cover",
+  headings: "flex min-w-0 flex-col gap-1",
+  name: "truncate text-2xl font-semibold",
+  meta: "text-sm text-muted",
+  notice: "rounded-md border border-line bg-surface px-4 py-3 text-sm text-muted",
+  tableFrame: "rounded-md border border-line",
+  table: "w-full border-collapse text-left text-sm break-words",
+  caption: "sr-only",
+  headCell: "border-b border-line px-2 py-2 font-medium text-muted sm:px-3",
+  numberCell: "w-8 px-2 py-2 text-right text-muted tabular-nums sm:px-3",
+  cell: "px-2 py-2 sm:px-3",
+  /** Artists get their own column from sm; below that they sit under the title. */
+  artistsHeadCell: "hidden border-b border-line px-3 py-2 font-medium text-muted sm:table-cell",
+  artistsCell: "hidden px-3 py-2 sm:table-cell",
+  artistsInline: "block text-muted sm:hidden",
+  durationCell: "px-2 py-2 text-right text-muted tabular-nums sm:px-3",
+  row: "border-b border-line last:border-b-0",
+  convert: "flex flex-col items-start gap-2",
+  hint: "text-sm text-muted",
+};

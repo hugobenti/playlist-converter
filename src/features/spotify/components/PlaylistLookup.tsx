@@ -1,8 +1,12 @@
+import { Suspense } from "react";
+
 import { playlist } from "@/content/playlist";
 import { firstParam } from "@/features/shared/utils/searchParam";
 import { linkMessage, parsePlaylistLink } from "@/features/spotify/logic/playlistLink";
 
 import { PlaylistForm } from "./PlaylistForm";
+import { PlaylistReader } from "./PlaylistReader";
+import { PlaylistResultSkeleton } from "./PlaylistResultSkeleton";
 import { playlistLookup } from "./PlaylistLookup.style";
 import type { IPlaylistLookupProps } from "./PlaylistLookup.type";
 
@@ -18,9 +22,9 @@ export async function PlaylistLookup({ searchParams }: IPlaylistLookupProps) {
         error={errorKey ? playlist.linkErrors[errorKey] : undefined}
       />
       {link.kind === "playlist" && (
-        <p className={playlistLookup.placeholder}>
-          {playlist.placeholder.playlistFound} <span className={playlistLookup.id}>{link.id}</span>
-        </p>
+        <Suspense key={link.id} fallback={<PlaylistResultSkeleton />}>
+          <PlaylistReader id={link.id} />
+        </Suspense>
       )}
       {link.kind === "short" && (
         <p className={playlistLookup.placeholder}>{playlist.placeholder.shortLinkFound}</p>
