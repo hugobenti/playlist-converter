@@ -35,7 +35,13 @@ export interface IPlaylistContent {
     invalid: string;
   };
   /** One message per way reading a playlist can fail. */
-  readErrors: { notFound: string; unreadable: string; unreachable: string; empty: string };
+  readErrors: {
+    notFound: string;
+    unreadable: string;
+    unreachable: string;
+    empty: string;
+    shortLinkDead: string;
+  };
   result: {
     loading: string;
     meta: (owner: string, songCount: number) => string;
@@ -46,5 +52,4 @@ export interface IPlaylistContent {
     tableCaption: string;
     columns: { position: string; title: string; artists: string; duration: string };
   };
-  placeholder: { shortLinkFound: string };
 }
