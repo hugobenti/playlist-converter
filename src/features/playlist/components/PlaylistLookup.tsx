@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import { playlist } from "@/content/playlist";
 import { firstParam } from "@/features/shared/utils/searchParam";
-import { linkMessage, parsePlaylistLink } from "@/features/spotify/logic/playlistLink";
+import { linkMessage, parsePlaylistLink } from "@/features/playlist/logic/playlistLink";
 
 import { PlaylistForm } from "./PlaylistForm";
 import { PlaylistReader } from "./PlaylistReader";

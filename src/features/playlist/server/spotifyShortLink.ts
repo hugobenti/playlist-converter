@@ -2,7 +2,7 @@ import "server-only";
 
 import { cacheLife } from "next/cache";
 
-import { parsePlaylistLink } from "@/features/spotify/logic/playlistLink";
+import { parsePlaylistLink } from "@/features/playlist/logic/playlistLink";
 
 import type { IShortLink, TFollowResult, TShortLinkResult } from "./spotifyShortLink.type";
 

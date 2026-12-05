@@ -1,4 +1,4 @@
-import type { TPlaylistLink, TShortLinkHost } from "@/features/spotify/logic/playlistLink.type";
+import type { TPlaylistLink, TShortLinkHost } from "@/features/playlist/logic/playlistLink.type";
 
 export interface IShortLink {
   host: TShortLinkHost;

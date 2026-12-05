@@ -1,5 +1,5 @@
 import { playlist as copy } from "@/content/playlist";
-import type { ISpotifyPlaylist } from "@/features/spotify/server/spotifyEmbed.type";
+import type { ISpotifyPlaylist } from "@/features/playlist/server/spotifyEmbed.type";
 
 import type { IPlaylistView } from "./playlistView.type";
 import { toTrackRows } from "./trackRows";
