@@ -37,9 +37,13 @@ export function PlaylistResult({ view, rawLink, converting }: IPlaylistResultPro
       {view.truncated && <p className={playlistResult.notice}>{playlist.result.truncated}</p>}
 
       {converting ? (
-        <Suspense fallback={<ConvertSummarySkeleton />}>
-          <ConvertSummary tracks={view.tracks} />
-        </Suspense>
+        // One live region from first paint: the skeleton's text and then the result are swapped inside it,
+        // so screen readers announce the result when it streams in.
+        <div role="status">
+          <Suspense fallback={<ConvertSummarySkeleton />}>
+            <ConvertSummary tracks={view.tracks} />
+          </Suspense>
+        </div>
       ) : (
         <ConvertButton rawLink={rawLink} />
       )}

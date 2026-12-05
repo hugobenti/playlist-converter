@@ -14,7 +14,7 @@ export async function ConvertSummary({ tracks }: IConvertSummaryProps) {
 
   return (
     <section aria-labelledby="convert-summary" className={convertSummary.base}>
-      <h3 id="convert-summary" role="status" className={convertSummary.heading}>
+      <h3 id="convert-summary" className={convertSummary.heading}>
         {view.heading}
       </h3>
       {view.links.length > 0 && (
