@@ -3,6 +3,7 @@ import "server-only";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { cacheLife } from "next/cache";
+import { cache } from "react";
 
 import {
   cleanTitle,
@@ -13,7 +14,7 @@ import {
 import type { IYouTubeCandidate } from "@/features/playlist/logic/youtubeMatch.type";
 
 import { searchResponseSchema } from "./youtubeMusicSearch.schema";
-import type { TCachedYouTubeMatch, TYouTubeMatch } from "./youtubeMusicSearch.type";
+import type { TSearchResult, TYouTubeMatch } from "./youtubeMusicSearch.type";
 
 /**
  * Finds songs with YouTube Music's own web search (the internal API music.youtube.com calls), with
@@ -88,11 +89,7 @@ function toCandidates(data: unknown): IYouTubeCandidate[] | null {
   });
 }
 
-async function search(
-  query: string,
-  artist: string,
-  durationMs: number,
-): Promise<TCachedYouTubeMatch> {
+async function search(query: string): Promise<TSearchResult> {
   const send = () =>
     withSlot(() =>
       fetch(SEARCH_URL, {
@@ -127,26 +124,25 @@ async function search(
   }
 
   const candidates = toCandidates(data);
-  if (!candidates) return { kind: "unreadable" };
-  const candidate = pickBestMatch(candidates, artist, durationMs);
-  return candidate ? { kind: "found", candidate } : { kind: "notFound" };
+  return candidates ? { kind: "candidates", candidates } : { kind: "unreadable" };
 }
 
 /**
- * Cached per query: answers for weeks, refusals and shape changes for minutes so a fix or an
- * unblock shows up quickly. Network failures throw instead of returning, so they are never cached.
+ * Cached per query, not per track: two versions of a song ("I'll Take a Melody", 3:50 and 3:44)
+ * share one search and each picks its own closest result. Results are kept for weeks, refusals and
+ * shape changes for minutes so a fix or an unblock shows up quickly. Network failures throw
+ * instead of returning, so they are never cached.
  */
-async function searchCached(
-  query: string,
-  artist: string,
-  durationMs: number,
-): Promise<TCachedYouTubeMatch> {
+async function searchCached(query: string): Promise<TSearchResult> {
   "use cache";
-  const result = await search(query, artist, durationMs);
-  if (result.kind === "found" || result.kind === "notFound") cacheLife("weeks");
+  const result = await search(query);
+  if (result.kind === "candidates") cacheLife("weeks");
   else cacheLife("minutes");
   return result;
 }
+
+/** Same-query searches in one request share one promise, before the cache has an entry. */
+const searchQuery = cache(searchCached);
 
 /** The YouTube Music song that best matches a Spotify track; never throws. */
 export async function findOnYouTubeMusic(
@@ -156,7 +152,10 @@ export async function findOnYouTubeMusic(
 ): Promise<TYouTubeMatch> {
   const artist = firstArtist(artists);
   try {
-    return await searchCached(`${cleanTitle(title)} ${artist}`, artist, durationMs);
+    const result = await searchQuery(`${cleanTitle(title)} ${artist}`);
+    if (result.kind !== "candidates") return result;
+    const candidate = pickBestMatch(result.candidates, artist, durationMs);
+    return candidate ? { kind: "found", candidate } : { kind: "notFound" };
   } catch (error) {
     console.error("[youtubeMusicSearch] could not reach YouTube Music", { title, error });
     return { kind: "unreachable" };

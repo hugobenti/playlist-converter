@@ -9,5 +9,8 @@ export type TYouTubeMatch =
   | { kind: "unreadable" }
   | { kind: "unreachable" };
 
-/** What a search can return from inside the cache; network failures throw instead. */
-export type TCachedYouTubeMatch = Exclude<TYouTubeMatch, { kind: "unreachable" }>;
+/** What one search query returns from inside the cache; network failures throw instead. */
+export type TSearchResult =
+  | { kind: "candidates"; candidates: IYouTubeCandidate[] }
+  | { kind: "blocked" }
+  | { kind: "unreadable" };
