@@ -21,3 +21,18 @@ export interface IHomeContent {
 export interface IStatusPagesContent {
   notFound: { metaTitle: string; h1: string; text: string; home: string };
 }
+
+/** Copy for the playlist link form and what it shows under the form. */
+export interface IPlaylistContent {
+  form: { label: string; placeholder: string; submit: string };
+  /** One message per kind of link that isn't a playlist. */
+  linkErrors: {
+    album: string;
+    track: string;
+    artist: string;
+    episode: string;
+    show: string;
+    invalid: string;
+  };
+  placeholder: { playlistFound: string; shortLinkFound: string };
+}

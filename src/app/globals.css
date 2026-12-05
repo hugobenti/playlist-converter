@@ -27,6 +27,9 @@
   --color-on-accent: #ffffff;
   --color-focus: #2443c2;
 
+  /* Errors: 6.1:1 on bg, 6.6:1 on surface */
+  --color-danger: #b42318;
+
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
@@ -49,6 +52,7 @@
     --color-accent-hover: #a9bbff;
     --color-on-accent: #0d1333;
     --color-focus: #a9bbff;
+    --color-danger: #ff8f85;
 
     color-scheme: dark;
   }
