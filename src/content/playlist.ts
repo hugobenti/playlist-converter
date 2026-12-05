@@ -39,5 +39,11 @@ export const playlist: IPlaylistContent = {
     unreachable: "Couldn't reach YouTube Music",
     matchText: (title, artist) => `▶ ${title} — ${artist}`,
     matchLabel: (title, artist) => `Open ${title} by ${artist} on YouTube Music (new tab)`,
+    finding: "Finding your songs on YouTube Music…",
+    summary: (found, total) => `Found ${found} of ${total} songs on YouTube Music`,
+    noneFound: "None of these songs were found on YouTube Music.",
+    openRange: (from, to) => `Open songs ${from}–${to} on YouTube`,
+    openRangeLabel: (from, to) => `Open songs ${from} to ${to} on YouTube (new tab)`,
+    note: "YouTube opens these as a temporary playlist. To keep songs, add them to one of your playlists from there.",
   },
 };
