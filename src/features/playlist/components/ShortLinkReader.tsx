@@ -1,5 +1,5 @@
 import { playlist } from "@/content/playlist";
-import { resolveShortLink } from "@/features/spotify/server/spotifyShortLink";
+import { resolveShortLink } from "@/features/playlist/server/spotifyShortLink";
 
 import { PlaylistReader } from "./PlaylistReader";
 import { playlistReader } from "./PlaylistReader.style";

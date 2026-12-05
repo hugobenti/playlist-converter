@@ -1,6 +1,6 @@
 import { playlist } from "@/content/playlist";
-import { toPlaylistView } from "@/features/spotify/logic/playlistView";
-import { readSpotifyPlaylist } from "@/features/spotify/server/spotifyEmbed";
+import { toPlaylistView } from "@/features/playlist/logic/playlistView";
+import { readSpotifyPlaylist } from "@/features/playlist/server/spotifyEmbed";
 
 import { PlaylistResult } from "./PlaylistResult";
 import { playlistReader } from "./PlaylistReader.style";

@@ -1,4 +1,4 @@
-import type { ISpotifyTrack } from "@/features/spotify/server/spotifyEmbed.type";
+import type { ISpotifyTrack } from "@/features/playlist/server/spotifyEmbed.type";
 
 import type { ITrackRow } from "./trackRows.type";
 
