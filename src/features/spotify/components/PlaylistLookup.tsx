@@ -7,6 +7,7 @@ import { linkMessage, parsePlaylistLink } from "@/features/spotify/logic/playlis
 import { PlaylistForm } from "./PlaylistForm";
 import { PlaylistReader } from "./PlaylistReader";
 import { PlaylistResultSkeleton } from "./PlaylistResultSkeleton";
+import { ShortLinkReader } from "./ShortLinkReader";
 import { playlistLookup } from "./PlaylistLookup.style";
 import type { IPlaylistLookupProps } from "./PlaylistLookup.type";
 
@@ -27,7 +28,9 @@ export async function PlaylistLookup({ searchParams }: IPlaylistLookupProps) {
         </Suspense>
       )}
       {link.kind === "short" && (
-        <p className={playlistLookup.placeholder}>{playlist.placeholder.shortLinkFound}</p>
+        <Suspense key={link.code} fallback={<PlaylistResultSkeleton />}>
+          <ShortLinkReader link={link} />
+        </Suspense>
       )}
     </div>
   );

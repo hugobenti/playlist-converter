@@ -19,6 +19,7 @@ export const playlist: IPlaylistContent = {
     unreadable: "Spotify changed its page and we can't read it right now. Try again later.",
     unreachable: "Couldn't reach Spotify. Try again in a moment.",
     empty: "This playlist has no songs.",
+    shortLinkDead: "That short link didn't lead to a Spotify playlist.",
   },
   result: {
     loading: "Reading the playlist from Spotify…",
@@ -30,9 +31,5 @@ export const playlist: IPlaylistContent = {
     convertHint: "Coming in phase 2.",
     tableCaption: "Songs in this playlist",
     columns: { position: "#", title: "Title", artists: "Artists", duration: "Duration" },
-  },
-  placeholder: {
-    shortLinkFound:
-      "Short links from the Spotify app are coming soon. Paste the full playlist link instead.",
   },
 };
